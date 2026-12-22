@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "island-portfolio",
+      "name": "landfall",
       "dependencies": {
         "@react-three/fiber": "^9.8.2",
         "react": "~19.3.1",
