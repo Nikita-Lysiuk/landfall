@@ -1,6 +1,6 @@
 # Concept
 
-Status: idea / early planning. Nothing is built yet.
+Status: first playable step. The boat sails with WASD over an animated cartoon sea.
 
 ## The idea
 
@@ -25,7 +25,12 @@ through a 3D world.
 
 | Topic | Decision |
 |-------|----------|
-| World stack | Three.js + TypeScript, Rapier for physics (same family of tools Bruno Simon uses). |
+| World stack | Vite + React Three Fiber + TypeScript. Rapier for physics later. |
+| Shaders | TSL with `WebGPURenderer`; it falls back to WebGL2 on its own. |
+| Architecture | Folders by domain, composition, no ECS: there is one boat and a few islands. |
+| Rust | Not for the site. Rapier already is Rust compiled to wasm; own Rust goes to Egypt Adventure v2. |
+| Animation | Boat parts move in code, because they depend on speed and steering. glTF clips for characters and one-off events. |
+| Art direction | Stylized: flat vertex colours, no image textures, violet shadows, Caribbean turquoise water. |
 | Not Bevy for the site | wasm bundle is several MB even optimized; slow first load hurts a portfolio. |
 | Boat physics | No real water simulation: simple buoyancy + shader waves are enough. |
 | Mobile | Simplified version. |
@@ -35,7 +40,6 @@ through a 3D world.
 
 - Fast path for visitors who don't want to play ("skip" to contacts/projects).
 - The list of islands and what each one shows.
-- Art direction (low-poly? stylized?). The owner knows some Blender but is rusty — learning is part of the project.
 - Domain, hosting, deadline (not important yet).
 
 ## Related

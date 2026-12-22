@@ -15,3 +15,13 @@
 - Mobile: simplified version.
 - Domain / deadline: not important yet.
 - Decision: portfolio topics are discussed only in this repo from now on.
+
+## 2026-12-22 — boat model, stack details, first water
+
+- Boat: toy-like sloop (short, wide, slightly oversized details) with adventure props: barrels, chest, map, spyglass.
+  Source is `models/boat/boat.blend`, the site loads `public/models/boat.glb`.
+- Owner asked about Rust + wgpu, ECS and glTF animations; the outcome is in the table in `concept.md`.
+- `stepBoat` is a plain function without Three.js, so Rapier can replace it later.
+- Water pattern follows https://www.youtube.com/watch?v=OQcUUC0o-qo: two Voronoi "distance to edge" layers that morph
+  at 12 fps on purpose. The surface itself is still flat. Corals, waves and physics come later.
+- Owner wants to know the code but not write it. The working rules are in `CLAUDE.md`.
