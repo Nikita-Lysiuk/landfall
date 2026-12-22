@@ -4,6 +4,7 @@ import type { Group } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { useKeyboardInput } from '../input/useKeyboardInput'
 import { BoatFoam } from './BoatFoam'
+import { BoatWake } from './BoatWake'
 import { animateBoatRig, createBoatRig } from './boatRig'
 import { createBoatState, stepBoat } from './stepBoat'
 
@@ -24,9 +25,12 @@ export function Boat({ ref }: { ref: RefObject<Group | null> }) {
   })
 
   return (
-    <group ref={ref}>
-      <primitive object={rig.model} />
-      <BoatFoam />
-    </group>
+    <>
+      <group ref={ref}>
+        <primitive object={rig.model} />
+        <BoatFoam state={state} />
+      </group>
+      <BoatWake state={state} />
+    </>
   )
 }

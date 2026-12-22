@@ -1,14 +1,13 @@
 import { HalfFloatType, LinearFilter, LinearMipmapLinearFilter, RGFormat, RepeatWrapping } from 'three'
 import { Fn, If, Loop, float, hash, int, texture, uniform, uv, vec2, vec4 } from 'three/tsl'
 import { MeshBasicNodeMaterial, type Node, QuadMesh, RenderTarget, type WebGPURenderer } from 'three/webgpu'
+import { CARTOON_FPS } from '../shared/cartoonTime'
 
 const CELL_SIZE = 5.5
 const BEND = 0.09
 const LINE_WIDTH = 0.02
 /** How much the line swells in places. */
 const BLOBS = 0.05
-/** Low on purpose: stepped motion looks hand-drawn, and the tile is redrawn less often. */
-const FRAMES_PER_SECOND = 12
 const SPEED = 0.7
 
 const CELLS = 12
@@ -30,10 +29,10 @@ let drawnStep = -1
 
 /** Redraws the tile when the next cartoon frame is due. */
 export function updateFoamTile(renderer: WebGPURenderer, seconds: number) {
-  const step = Math.floor(seconds * FRAMES_PER_SECOND)
+  const step = Math.floor(seconds * CARTOON_FPS)
   if (step === drawnStep) return
   drawnStep = step
-  time.value = (step / FRAMES_PER_SECOND) * SPEED
+  time.value = (step / CARTOON_FPS) * SPEED
   renderer.setRenderTarget(target)
   quad.render(renderer)
   renderer.setRenderTarget(null)
