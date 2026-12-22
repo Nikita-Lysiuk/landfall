@@ -25,3 +25,6 @@
 - Water pattern follows https://www.youtube.com/watch?v=OQcUUC0o-qo: two Voronoi "distance to edge" layers that morph
   at 12 fps on purpose. The surface itself is still flat. Corals, waves and physics come later.
 - Owner wants to know the code but not write it. The working rules are in `CLAUDE.md`.
+- Boat foam follows https://www.youtube.com/watch?v=uOXagWeOAv4: noise sampled along the distance to the hull gives
+  broken rings that travel outwards. Owner tuned the numbers in the browser with temporary sliders, removed afterwards.
+- Next idea: rocks with the same ripples (distance baked into vertex colours in Blender) and a third, darker toon tone.
