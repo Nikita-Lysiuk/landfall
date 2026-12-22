@@ -31,6 +31,8 @@ that I stop understanding it, so write code I can follow.
   `node_modules/three/src` or a docs link. TSL changes between releases.
 - Show evidence, not assurances: the command you ran and what it returned.
 - If you corrected the same thing twice, stop and say the approach is wrong.
+- Don't mention yourself in commits or pull requests: no `Co-Authored-By`, no
+  session links, no "Generated with" lines.
 
 ## Architecture
 
