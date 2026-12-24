@@ -17,6 +17,7 @@ import {
   viewportSharedTexture,
 } from 'three/tsl'
 import { MeshBasicNodeMaterial, type Node } from 'three/webgpu'
+import { cartoonTime } from '../shared/cartoonTime'
 import { SUN_DIRECTION } from '../shared/sun'
 import { foamLines } from './foamTile'
 
@@ -26,7 +27,7 @@ const SKY = color('#c4f4ff')
 const FOAM = color('#effffb')
 const FOAM_OPACITY = 0.7
 
-/** Direction in radians, waves per metre, slope. */
+/** Direction in radians, radians per metre, slope. */
 const RIPPLES = [
   [0.4, 0.9, 0.05],
   [1.9, 1.3, 0.05],
@@ -35,6 +36,13 @@ const RIPPLES = [
   [4.4, 4.3, 0.03],
   [5.5, 6.1, 0.02],
 ]
+/** 1 moves ripples like real water, where short waves turn over faster than long ones. */
+const RIPPLE_SPEED = 0.5
+const GRAVITY = 9.81
+
+/** How directly a ripple must face the sun to sparkle; flat water is at 0.78, the best ripple at 0.86. */
+const GLINT_START = 0.845
+const GLINT_FULL = 0.85
 
 const surfaceNormal = Fn(([position]: [Node<'vec2'>]) => {
   const bend = vec2(position.y.mul(0.37).sin(), position.x.mul(0.31).sin()).mul(1.4)
@@ -42,7 +50,8 @@ const surfaceNormal = Fn(([position]: [Node<'vec2'>]) => {
   const slope = vec2(0).toVar()
   for (const [angle, frequency, steepness] of RIPPLES) {
     const direction = vec2(Math.cos(angle), Math.sin(angle))
-    slope.addAssign(direction.mul(warped.dot(direction).mul(frequency).cos()).mul(steepness))
+    const phase = cartoonTime.mul(Math.sqrt(GRAVITY * frequency) * RIPPLE_SPEED)
+    slope.addAssign(direction.mul(warped.dot(direction).mul(frequency).sub(phase).cos()).mul(steepness))
   }
   return normalize(vec3(slope.x.negate(), 1, slope.y.negate()))
 })
@@ -69,7 +78,7 @@ export function createWaterMaterial() {
     const body = mix(tinted, DEEP, depth.smoothstep(2.2, 9.5))
 
     const fresnel = normal.dot(toCamera).clamp(0, 1).oneMinus().pow(3)
-    const glint = normal.dot(normalize(toCamera.add(sun))).smoothstep(0.995, 0.9985)
+    const glint = normal.dot(sun).smoothstep(GLINT_START, GLINT_FULL)
     const surface = mix(body, SKY, fresnel.mul(0.55)).add(glint.mul(0.45))
     return mix(surface, FOAM, foamLines(positionWorld.xz, 0).mul(FOAM_OPACITY))
   })()
